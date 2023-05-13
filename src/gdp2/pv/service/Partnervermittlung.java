@@ -10,7 +10,7 @@ import java.util.stream.*;
 
 /** Service-Klasse Partnervermittlung zur Verwaltung und zum Matching von Profilen
  */ 
-public class Partnervermittlung {
+public class Partnervermittlung implements filterInterface{
 	
 	private static final int MAX_PROFILE = 100;
 	private Profil[] profile = new Profil[MAX_PROFILE];	//Array zum Speichern der Profile
@@ -220,8 +220,8 @@ public class Partnervermittlung {
 	/** Speichert die Profile in einer Datei. 
 	 * @return true, falls Speicherung erfolgreich, false sonst
 	 */
-	public boolean profileSpeichern() throws IOException {
-		String filePfad = pathFestelegen();
+	public boolean profileSpeichern(String pfad) throws IOException {
+		String filePfad = pfad;
 
 		try {
 			File file = new File(filePfad);
@@ -242,13 +242,10 @@ public class Partnervermittlung {
 	 * auf Wunsch einen eigenen Pfad zum Speichern anzugeben, ansonsten
 	 * wird ein vorgegebenener Pfad verwendet
 	 * */
-	public String pathFestelegen() throws IOException {
+	public String pathFestelegen(int welcherPfad) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		System.out.println("(1) Eigenen Pfad festlegen");
-		System.out.println("(2) Keinen eigenen Pfad festlegen");
-		int chooseNumber = Integer.parseInt(br.readLine());
 		String returnString = "";
-		switch (chooseNumber){
+		switch (welcherPfad){
 			case 1:
 				System.out.println("Bitte eigenen Pfad eingeben: ");
 				String filePath = br.readLine();
@@ -275,13 +272,10 @@ public class Partnervermittlung {
 	 * auf Wunsch einen eigenen Pfad zum Laden anzugeben, ansonsten
 	 * wird ein vorgegebenener Pfad verwendet
 	 * */
-	public String pathAbfragen() throws IOException {
+	public String pathAbfragen(int welcherPfad) throws IOException {
 		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-		System.out.println("(1) Profile aus benutzerdefinierten Pfad laden?");
-		System.out.println("(2) Profile aus Profile-Ordner/Profile.txt laden?");
-		int chooseNumber = Integer.parseInt(br.readLine());
 		String returnString = "";
-		switch (chooseNumber){
+		switch (welcherPfad){
 			case 1:
 				System.out.println("Bitte eigenen Pfad eingeben: ");
 				String filePath = br.readLine();
@@ -305,8 +299,8 @@ public class Partnervermittlung {
 	/** Laedt Profile aus einer Datei. 
 	 * @return true, falls Laden erfolgreich, false sonst
 	 */
-	public boolean profileLaden() throws IOException {
-		String filePath = pathAbfragen();
+	public boolean profileLaden(String pfad) throws IOException {
+		String filePath = pfad;
 
 		try{
 			File file = new File(filePath);

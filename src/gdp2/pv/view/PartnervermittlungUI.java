@@ -10,7 +10,7 @@ import java.time.format.*;
 import java.util.*;
 
 
-/** Konsolen-UI fuer Partnervermittlung
+/** Konsolen-UI fuer PartnervermittlungCopy
 */
 public class PartnervermittlungUI {
 		
@@ -151,11 +151,11 @@ public class PartnervermittlungUI {
 	}
 
 	
-	/** Zeigt das Hauptmenue und Untermenues an, gibt Eingaben an die Service-Klasse Partnervermittlung
+	/** Zeigt das Hauptmenue und Untermenues an, gibt Eingaben an die Service-Klasse PartnervermittlungCopy
 	 * weiter, nimmt deren Ausgaben entgegen und zeigt sie an.
-	 * @param pv Partnervermittlung-Objekt, mit dem kommuniziert wird.
+	 * @param pv PartnervermittlungCopy-Objekt, mit dem kommuniziert wird.
 	 */
-	public static void zeigeMenue(Partnervermittlung pv) {
+	public static void zeigeMenue(PartnervermittlungCopy pv) {
 		boolean ok;				//Rueckgabewert von Lese-/Schreiboperationen
 		boolean ende = false;	//Abbruchbedingung fuer die Menueschleife
 		int ziffer;				//fuer Menueauswahl
@@ -252,7 +252,29 @@ public class PartnervermittlungUI {
 							break;
 							
 					case 5: //Profile speichern
-							ok = pv.profileSpeichern();
+						System.out.println("(1) Eigenen Pfad festlegen");
+						System.out.println("(2) Keinen eigenen Pfad festlegen");
+						Scanner scanner2 = new Scanner(System.in);
+						boolean richtigerPfad = false;
+						int welcherPfad = 0;
+						while (!richtigerPfad){
+							try {
+								welcherPfad = scanner2.nextInt();
+								if (welcherPfad == 1){
+									richtigerPfad = true;
+								} else if (welcherPfad == 2) {
+									richtigerPfad = true;
+								} else {
+									System.out.println("Ungültige Eingabe, bitte erneut eingeben");
+								}
+							} catch (InputMismatchException e){
+								System.out.println("Ungültige Eingabe, bitte erneut eingeben");
+								scanner2.next();
+							}
+
+						}
+
+							ok = pv.profileSpeichern(pv.pathFestelegen(welcherPfad));
 							if (ok) {
 								System.out.println("Speicherung erfolgreich.");
 							} else {
@@ -261,8 +283,28 @@ public class PartnervermittlungUI {
 							break;
 							
 					case 6: //Profile laden
+						Scanner scanner3 = new Scanner(System.in);
+						System.out.println("(1) Profile aus benutzerdefinierten Pfad laden?");
+						System.out.println("(2) Profile aus Profile-Ordner/Profile.txt laden?");
+						int chooseNumber = 0;
+						boolean richtigerPfadLaden = false;
+						while (!richtigerPfadLaden)
+							try {
+								chooseNumber = scanner3.nextInt();
+								if (chooseNumber == 1){
+									richtigerPfadLaden = true;
+								} else if (chooseNumber == 2) {
+									richtigerPfadLaden = true;
+								} else {
+									System.out.println("Ungültige Eingabe, bitte erneut eingeben");
+								}
+							} catch (InputMismatchException e){
+								System.out.println("Ungültige Eingabe, bitte erneut eingeben");
+								scanner3.next();
+							}
+
 							pv.alleProfileLoeschen();		//zunaechst Altdaten entfernen
-							ok = pv.profileLaden();
+							ok = pv.profileLaden(pv.pathAbfragen(chooseNumber));
 							if (ok) {
 								System.out.println("Laden erfolgreich.");
 							} else {
@@ -277,26 +319,57 @@ public class PartnervermittlungUI {
 							System.out.println("(2) Nach Beziehungsstatus filtern");
 							System.out.println("(3) Nach Raucher filtern");
 							System.out.println("(4) Nach Alter filtern");
-							int filterWahl = scanner.nextInt();
+
+							boolean filternNach = false;
+							int filterWahl = 0;
+						while (!filternNach) {
+							try {
+								filterWahl = scanner.nextInt();
+								if (filterWahl == 1) {
+									filternNach = true;
+								} else if (filterWahl == 2) {
+									filternNach = true;
+								} else if (filterWahl == 3) {
+									filternNach = true;
+								} else if (filterWahl == 4) {
+									filternNach = true;
+								} else {
+									System.out.println("Ungültige Eingabe, bitte erneut eingeben!");
+								}
+							} catch (InputMismatchException e) {
+								System.out.println("Ungültige Eingabe, bitte erneut eingeben!");
+								scanner.next();
+							}
+						}
+
 							int erweiterteFilterWahl;
 
 							switch (filterWahl){
 								//case 1 Gender
 								case 1:
-									System.out.println("(1) Nach male filtern");
-									System.out.println("(2) Nach female filtern");
-									System.out.println("(3) Nach trans filtern");
-									erweiterteFilterWahl = scanner.nextInt();
-									switch (erweiterteFilterWahl){
-										case 1:
-											pv.filterListeAusgeben("male");
-											break;
-										case 2:
-											pv.filterListeAusgeben("female");
-											break;
-										case 3:
-											pv.filterListeAusgeben("trans");
-											break;
+									System.out.println("Bitte gebe ein Geschlecht ein (male, female, trans):");
+									Scanner scanner4 = new Scanner(System.in);
+									boolean rightGender = false;
+									String gender = "";
+									while (!rightGender){
+										try {
+											gender = scanner4.nextLine();
+											if (gender.equals("male")){
+												pv.filterListeAusgeben(gender);
+												rightGender = true;
+											} else if (gender.equals("female")) {
+												pv.filterListeAusgeben(gender);
+												rightGender = true;
+											} else if (gender.equals("trans")) {
+												pv.filterListeAusgeben(gender);
+												rightGender = true;
+											} else {
+												System.out.println("Ungültige Eingabe, bitte erneut eingeben!");
+											}
+										} catch (InputMismatchException e){
+											System.out.println("Ungültige Eingabe, bitte erneut eingeben!");
+											scanner4.next();
+										}
 									}
 									break;
 
@@ -372,15 +445,15 @@ public class PartnervermittlungUI {
 		sc.close();
 	}
 
-	/** main-Routine zur Menueanzeige fuer die Partnervermittlung.
+	/** main-Routine zur Menueanzeige fuer die PartnervermittlungCopy.
 	  * @param args Kommandozeilenparameter, derzeit nicht verwendet
 	 */ 
 	public static void main(String[] args) throws IOException {
 		//Service-Objekt erzeugen
-		Partnervermittlung pv = new Partnervermittlung();
+		PartnervermittlungCopy pv = new PartnervermittlungCopy();
 		//pv.profileLaden();
 		
-		//Menue zur User-Interaktion mit der Partnervermittlung anzeigen
+		//Menue zur User-Interaktion mit der PartnervermittlungCopy anzeigen
 		zeigeMenue(pv);
 	}
 }

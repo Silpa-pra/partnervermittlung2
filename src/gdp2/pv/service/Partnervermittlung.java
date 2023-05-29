@@ -10,7 +10,7 @@ import java.util.stream.*;
 
 /** Service-Klasse Partnervermittlung zur Verwaltung und zum Matching von Profilen
  */ 
-public class Partnervermittlung implements filterInterface{
+public class Partnervermittlung{
 	
 	private static final int MAX_PROFILE = 100;
 	private Profil[] profile = new Profil[MAX_PROFILE];	//Array zum Speichern der Profile

@@ -1,6 +1,7 @@
 package gdp2.pv.service;
 
 import gdp2.pv.model.*;
+import gdp2.pv.view.*;
 
 import java.io.*;
 import java.time.*;
@@ -11,28 +12,23 @@ import java.util.stream.*;
 /** Service-Klasse Partnervermittlung zur Verwaltung und zum Matching von Profilen
  */ 
 public class PartnervermittlungCopy implements filterInterface{
+
+	PartnervermittlungUI pvUI = new PartnervermittlungUI();
 	
 	private static final int MAX_PROFILE = 100;
 	private LinkedList<Profil> profile = new LinkedList<>();
-	List<Profil> maleList;
-
-	public List<Profil> getMaleList() {
-		return maleList;
-	}
-
-	List<Profil> femaleList;
-	List<Profil> transList;
-	List<Profil> singleList;
-	List<Profil> takenList;
-	List<Profil> smokerList;
-	List<Profil> noSkomerList;
-	List<Profil> AlterGruppe1List; //18-22
-	List<Profil> AlterGruppe2List; //23-30
-	List<Profil> AlterGruppe3List; //31-40
-	List<Profil> AlterGruppe4List; //41-50
-	List<Profil> AlterGruppe5List; //50+
-
-
+	public List<Profil> maleList;
+	public List<Profil> femaleList;
+	public List<Profil> transList;
+	public List<Profil> singleList;
+	public List<Profil> takenList;
+	public List<Profil> smokerList;
+	public List<Profil> noSkomerList;
+	public List<Profil> AlterGruppe1List; //18-22
+	public List<Profil> AlterGruppe2List; //23-30
+	public List<Profil> AlterGruppe3List; //31-40
+	public List<Profil> AlterGruppe4List; //41-50
+	public List<Profil> AlterGruppe5List; //50+
 
 
 
@@ -53,7 +49,7 @@ public class PartnervermittlungCopy implements filterInterface{
 	/** Die filterMethode erstellt erst eine Liste, in der alle Profile aus dem profile-Array rein geschrieben werden
 	 * und dann werden alle Profile gefiltern und ihre gefilterten Listen eingetragen.
 	 */
-	public void filterMethode(){
+	public void filterNachWahl(int filterWahl, int erweiterteFilterWahl){
 		List<Profil> profileListe = new ArrayList<>();
 		for (Profil p : profile){
 			if (p == null){
@@ -62,74 +58,116 @@ public class PartnervermittlungCopy implements filterInterface{
 				profileListe.add(p);
 			}
 		}
-		maleList = profileListe.stream().filter(p -> p.getGender().equals("male")).collect(Collectors.toList());
-		femaleList = profileListe.stream().filter(p -> p.getGender().equals("female")).collect(Collectors.toList());
-		transList = profileListe.stream().filter(p -> p.getGender().equals("trans")).collect(Collectors.toList());
-		singleList = profileListe.stream().filter(p -> p.getRelationshipStatus().equals("single")).collect(Collectors.toList());
-		takenList = profileListe.stream().filter(p -> p.getRelationshipStatus().equals("taken")).collect(Collectors.toList());
-		smokerList = profileListe.stream().filter(p -> p.isSmoker()==true).collect(Collectors.toList());
-		noSkomerList = profileListe.stream().filter(p -> p.isSmoker()==false).collect(Collectors.toList());
-
-		AlterGruppe1List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==1).collect(Collectors.toList());
-		AlterGruppe2List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==2).collect(Collectors.toList());
-		AlterGruppe3List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==3).collect(Collectors.toList());
-		AlterGruppe4List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==4).collect(Collectors.toList());
-		AlterGruppe5List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==5).collect(Collectors.toList());
+		switch (filterWahl){
+			case 1:
+				switch (erweiterteFilterWahl){
+					case 1:
+						maleList = profileListe.stream().filter(p -> p.getGender().equals("male")).collect(Collectors.toList());
+						break;
+					case 2:
+						femaleList = profileListe.stream().filter(p -> p.getGender().equals("female")).collect(Collectors.toList());
+						break;
+					case 3:
+						transList = profileListe.stream().filter(p -> p.getGender().equals("trans")).collect(Collectors.toList());
+						break;
+				}
+				break;
+			case 2 :
+				switch (erweiterteFilterWahl){
+					case 1:
+						singleList = profileListe.stream().filter(p -> p.getRelationshipStatus().equals("single")).collect(Collectors.toList());
+						break;
+					case 2:
+						takenList = profileListe.stream().filter(p -> p.getRelationshipStatus().equals("taken")).collect(Collectors.toList());
+						break;
+				}
+				break;
+			case 3:
+				switch (erweiterteFilterWahl){
+					case 1:
+						smokerList = profileListe.stream().filter(p -> p.isSmoker()==true).collect(Collectors.toList());
+						break;
+					case 2:
+						noSkomerList = profileListe.stream().filter(p -> p.isSmoker()==false).collect(Collectors.toList());
+						break;
+				}
+				break;
+			case 4:
+				switch (erweiterteFilterWahl){
+					case 1:
+						AlterGruppe1List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==1).collect(Collectors.toList());
+						break;
+					case 2:
+						AlterGruppe2List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==2).collect(Collectors.toList());
+						break;
+					case 3:
+						AlterGruppe3List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==3).collect(Collectors.toList());
+						break;
+					case 4:
+						AlterGruppe4List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==4).collect(Collectors.toList());
+						break;
+					case 5:
+						AlterGruppe5List = profileListe.stream().filter(p -> alterBerechnen(p.getDateOfBrith())==5).collect(Collectors.toList());
+						break;
+				}
+				break;
+		}
 	}
 
 	/** Die filterListeAusgeben Methode gibt die Liste aus, die man in Menüpunkt 7 ausgewählt hat.
 	 * @param whichList welche Liste ausgegeben werden soll.
 	 */
-	public void filterListeAusgeben(String whichList){
+	public String filterListeAusgeben(String whichList){
 		if (whichList.equals("male")){
 			for (Profil p : maleList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("female")) {
 			for (Profil p : femaleList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("trans")) {
 			for (Profil p : transList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("single")) {
 			for (Profil p : singleList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("taken")) {
 			for (Profil p : takenList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("smoker")) {
 			for (Profil p : smokerList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("noSmoker")) {
 			for (Profil p : noSkomerList){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("AG1")) {
 			for (Profil p : AlterGruppe1List){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("AG2")) {
 			for (Profil p : AlterGruppe2List){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("AG3")) {
 			for (Profil p : AlterGruppe3List){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("AG4")) {
 			for (Profil p : AlterGruppe4List){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		} else if (whichList.equals("AG5")) {
 			for (Profil p : AlterGruppe5List){
-				System.out.println(p.toString());
+				return p.toString();
 			}
 		}
+			return "Ungültige Eingabe";
 	}
 
 
@@ -233,7 +271,8 @@ public class PartnervermittlungCopy implements filterInterface{
 			for (Profil profil : profile) {
 				oos.writeObject(profil);
 			}
-			gibDateiInfos(file);
+			pvUI.gibDateiInfos(file);
+
 			return true;
 		} catch (Exception e){
 			e.printStackTrace();
@@ -245,18 +284,16 @@ public class PartnervermittlungCopy implements filterInterface{
 	 * auf Wunsch einen eigenen Pfad zum Speichern anzugeben, ansonsten
 	 * wird ein vorgegebenener Pfad verwendet
 	 * */
-	public String pathFestelegen(int welcherPfad) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+	public String pathFestelegen(int welcherPfad, String eigenerPfad) throws IOException {
 		String returnString = "";
 		switch (welcherPfad){
 			case 1:
-				System.out.println("Bitte eigenen Pfad eingeben: ");
-				String filePath = br.readLine();
-				File file = new File(filePath);
+				File file = new File(eigenerPfad);
 				if(file.exists()){
-					returnString = filePath;
+					returnString = eigenerPfad;
 				} else {
-					returnString = filePath;
+					file.getParentFile().mkdir();
+					returnString = eigenerPfad;
 				}
 				break;
 			case 2:
@@ -275,18 +312,15 @@ public class PartnervermittlungCopy implements filterInterface{
 	 * auf Wunsch einen eigenen Pfad zum Laden anzugeben, ansonsten
 	 * wird ein vorgegebenener Pfad verwendet
 	 * */
-	public String pathAbfragen(int welcherPfad) throws IOException {
-		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+	public String pathAbfragen(int welcherPfad, String eigenerPfad) throws IOException {
 		String returnString = "";
 		switch (welcherPfad){
 			case 1:
-				System.out.println("Bitte eigenen Pfad eingeben: ");
-				String filePath = br.readLine();
-				File file = new File(filePath);
+				File file = new File(eigenerPfad);
 				if(file.exists()){
-					returnString = filePath;
+					returnString = eigenerPfad;
 				} else {
-					returnString = filePath;
+					returnString = eigenerPfad;
 				}
 				break;
 			case 2:
@@ -340,19 +374,10 @@ public class PartnervermittlungCopy implements filterInterface{
 	/** Gibt Informationen zur Datei der Objektserialisierung (sofern vorhanden) als String zur�ck.
 	 * @return Die Dateiinfos als String
 	 */
-	public String gibDateiInfos(File datei) {
 
-    	String dateiInfos = "";
-        if (datei != null && datei.exists()) {
-	        dateiInfos += "\nInformationen zu " + datei.getName() + ":\n\n";
-			System.out.println("Absoluter Pfad: " + datei.getAbsolutePath());
-			System.out.println("Letzte Änderung: " + new Date(datei.lastModified()));
-			System.out.println("Größe in Bytes: " + datei.length());
-        } else {
-        	dateiInfos += "Datei nicht gefunden.\n";
-        }
-        return dateiInfos;
-	}
+
+
+
 
 		
 	/** Hilfsmethode zum Schliessen von Streams, die von den Speichern/Laden-Methoden aufgerufen wird.
